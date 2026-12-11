@@ -19,9 +19,6 @@ BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/1.7/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '(t_@2%*#-r)ia2&v-owr@5z9dg_7t45!gtommzones-k%uac%$'
-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
@@ -30,22 +27,19 @@ ALLOWED_HOSTS = ['*']
 
 # Application definition
 
+# The app only serves GET search pages: no logins, sessions, forms that POST
+# or signed cookies. So it sets no SECRET_KEY, and none of the apps or
+# middleware that sign things with one (sessions, auth, messages, CSRF) are
+# installed: with them, every request fails because SECRET_KEY is empty.
+# Adding one back needs a SECRET_KEY read from the environment, never one
+# committed here.
 INSTALLED_APPS = (
-    # 'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
     'django.contrib.staticfiles',
     'ui',
 )
 
 MIDDLEWARE = [
-    'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
