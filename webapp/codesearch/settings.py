@@ -27,19 +27,21 @@ ALLOWED_HOSTS = ['*']
 
 # Application definition
 
-# The app only serves GET search pages: no logins, sessions, forms that POST
-# or signed cookies. So it sets no SECRET_KEY, and none of the apps or
-# middleware that sign things with one (sessions, auth, messages, CSRF) are
-# installed: with them, every request fails because SECRET_KEY is empty.
-# Adding one back needs a SECRET_KEY read from the environment, never one
-# committed here.
 INSTALLED_APPS = (
+    # 'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
     'django.contrib.staticfiles',
     'ui',
 )
 
 MIDDLEWARE = [
+    'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
