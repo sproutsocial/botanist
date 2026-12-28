@@ -18,7 +18,7 @@ datadog = "^0.52"
 sentry-sdk = {extras = ["django"], version = "^2.50"}
 
 [tool.poetry.group.dev.dependencies]
-black = "^26.1"
+black = "^26.10"
 
 [tool.poetry.requires-plugins]
 poetry-plugin-export = ">=1.8"
