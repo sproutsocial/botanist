@@ -13,7 +13,7 @@ package-mode = false
 
 [tool.poetry.dependencies]
 python = "^3.11"
-Django = "^5.2"
+Django = "^5.2.20"
 datadog = "^0.52"
 sentry-sdk = {extras = ["django"], version = "^2.50"}
 
